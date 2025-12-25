@@ -1,0 +1,102 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+          
+          <div class="text-center mb-4">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                 style="width: 70px; height: 70px;">
+              <i class="bi bi-person-plus-fill fs-2"></i>
+            </div>
+            
+            <h2 class="fw-bold text-dark">Create Account</h2>
+            <p class="text-muted small">Enter your details to register as a Buyer or Seller.</p>
+          </div>
+
+          <form (ngSubmit)="onSubmit()">
+
+            <div class="mb-3">
+              <label class="form-label fw-bold small text-muted">I want to be a:</label>
+              <select class="form-select" [(ngModel)]="signupData.roleId" name="roleId" required>
+                @for (role of roles; track role.id) {
+                  <option [value]="role.id">{{ role.name }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold small text-muted">Full Name</label>
+              <input type="text" class="form-control" [(ngModel)]="signupData.name" name="name" required placeholder="John Doe">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold small text-muted">Email Address</label>
+              <input type="email" class="form-control" [(ngModel)]="signupData.email" name="email" required placeholder="name@example.com">
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold small text-muted">Password</label>
+                <input type="password" class="form-control" [(ngModel)]="signupData.password" name="password" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold small text-muted">Confirm Password</label>
+                <input type="password" class="form-control" [(ngModel)]="signupData.confirmPassword" name="confirmPassword" required>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold small text-muted">Contact Number</label>
+                <input type="text" class="form-control" [(ngModel)]="signupData.contactNumber" name="contactNumber" placeholder="0300...">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold small text-muted">Date of Birth</label>
+                <input type="date" class="form-control" [(ngModel)]="signupData.dateOfBirth" name="dateOfBirth">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold small text-muted">Security Question</label>
+              <select class="form-select" [(ngModel)]="signupData.securityQuestion" name="securityQuestion">
+                <option value="" disabled selected>Select a question...</option>
+                <option value="pet">What was the name of your first pet?</option>
+                <option value="school">What elementary school did you attend?</option>
+                <option value="city">In what city were you born?</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <input type="text" class="form-control" [(ngModel)]="signupData.securityAnswer" name="securityAnswer" placeholder="Your Answer">
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-bold small text-muted d-block">Profile Picture</label>
+              <div class="d-flex align-items-center gap-3">
+                @if (imagePreviewUrl) {
+                  <img [src]="imagePreviewUrl" class="rounded-circle border border-primary p-1" style="width: 50px; height: 50px; object-fit: cover;">
+                }
+                <input type="file" (change)="onFileSelected($event)" accept="image/*" class="form-control form-control-sm">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">Sign Up</button>
+
+            <div class="my-4 text-center position-relative">
+               <hr class="text-muted opacity-25">
+               <span class="position-absolute top-50 start-50 translate-middle bg-white px-2 text-muted small">OR</span>
+            </div>
+
+            <div class="text-center">
+              <small class="text-muted">Already have an account? 
+                <a routerLink="/login" class="text-decoration-none fw-bold text-primary">Sign In</a>
+              </small>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,111 @@
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1050;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+
+/* Modal Content */
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 700px;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Tag Input Styling */
+.tag-input-container {
+  min-height: 48px;
+  border: 1px solid #ced4da;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.tag-input-container:focus-within {
+  border-color: #198754;
+  box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+}
+
+/* Selected Chip */
+.tag-chip {
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.remove-btn {
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.remove-btn:hover {
+  opacity: 1;
+}
+
+/* Suggestions Dropdown */
+.suggestions-list::-webkit-scrollbar {
+  width: 6px;
+}
+.suggestions-list::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+.suggestion-item:hover {
+  background-color: #f8f9fa;
+  color: #198754 !important;
+  font-weight: 600;
+}
+
+/* Custom Select Dropdowns */
+.form-select {
+  cursor: pointer;
+}
+
+/* Prevent green border on focus */
+.form-select:focus {
+  box-shadow: none !important;
+  border: 2px solid #198754 !important;
+}
+
+.form-select {
+  background-color: #198754 !important;
+  color: white !important;
+}
+
+/* Dropdown options color fix */
+.form-select option {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* Fix grey-sticky first option */
+.form-select option:disabled {
+  background-color: white !important;
+  color: #6c757d !important;
+}
+
+/* Hover effect inside dropdown */
+.form-select option:hover {
+  background-color: #f1f1f1 !important;
+  color: black !important;
+}

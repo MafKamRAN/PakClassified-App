@@ -1,0 +1,94 @@
+@if (ad) {
+  <app-pagehero 
+    [title]="ad.name" 
+    paragraph="View full details, features, and seller contact information below."
+    [backgroundImage]="ad.images?.[0]?.imageURL || 'assets/placeholder.jpg'"
+    
+    primaryBtnText="Contact Seller"
+    primaryBtnLink="./" 
+    primaryBtnFragment="contact-info"
+    
+    secondaryBtnText="Back to Listings"
+    secondaryBtnLink="/listing"> 
+  </app-pagehero>
+
+  <section class="py-5 bg-white">
+    <div class="container">
+
+      <div class="d-flex align-items-center gap-4 mb-5 border-bottom pb-4">
+        <img [src]="ad.images?.[0]?.imageURL || 'assets/placeholder.jpg'" 
+             class="rounded-3 shadow-sm" style="width: 150px; height: 100px; object-fit: cover;">
+        
+        <div>
+          <h2 class="fw-bold text-dark mb-2">{{ ad.name }}</h2>
+          <div class="d-flex align-items-center gap-3 text-secondary">
+            <span class="d-flex align-items-center gap-1 fw-bold text-success">
+              <i class="bi bi-cash"></i> PKR {{ ad.price | number }}
+            </span>
+            <span class="d-flex align-items-center gap-1">
+              <i class="bi bi-eye"></i> {{ ad.hits }} Views
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-5">
+        
+        <div class="col-lg-8">
+          <div class="mb-5">
+            <h3 class="fw-bold mb-3">Description</h3>
+            <p class="text-secondary lh-lg text-justify">
+              {{ ad.description }}
+            </p>
+          </div>
+
+          <div>
+            <h3 class="fw-bold mb-3">Features</h3>
+            <ul class="list-unstyled d-flex flex-wrap gap-2">
+              @for (tag of ad.tags; track tag.id) {
+                <li class="badge bg-light text-success border px-3 py-2 fs-6 fw-normal">
+                  <i class="bi bi-patch-check-fill me-1"></i>
+                  {{ tag.name }}
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <a id="contact-info" style="display: block; visibility: hidden; position: relative; top: -100px;"></a>
+          <div class="summary-card p-4 rounded-3 border bg-light shadow-sm">
+            <h5 class="fw-bold mb-4">Post Details</h5>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+              <li class="d-flex justify-content-between">
+                <span class="text-secondary">Ad ID:</span> 
+                <span class="fw-bold">#{{ ad.id }}</span>
+              </li>
+              <li class="d-flex justify-content-between">
+                <span class="text-secondary">Starts:</span> 
+                <span class="fw-bold">{{ ad.startsOn | date }}</span>
+              </li>
+              <li class="d-flex justify-content-between">
+                <span class="text-secondary">Expires:</span> 
+                <span class="fw-bold">{{ ad.endsOn | date }}</span>
+              </li>
+              <hr>
+              <p class="small text-muted mb-0">Contact the seller through PakClassified dashboard to inquire about this listing.</p>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+} @else if (isLoading) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-success" role="status"></div>
+    <p class="mt-2">Loading advertisement details...</p>
+  </div>
+} @else {
+  <div class="container text-center py-5">
+    <h3>Listing Not Found</h3>
+    <a routerLink="/listing" class="btn btn-success mt-3">Return to Search</a>
+  </div>
+}

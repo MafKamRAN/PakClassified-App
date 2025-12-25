@@ -1,0 +1,141 @@
+<app-pagehero 
+  title="Contact Support"
+  paragraph="Have questions? We are here to help 24/7."
+  backgroundImage="20250916_ohr.ozoneearth_en-us9728527733_uhd_bing.jpg"
+  [showSecondaryBtn]="false"
+  primaryBtnText="Send Message"
+  primaryBtnLink="/contact"
+  primaryBtnFragment="contact-form">
+</app-pagehero>
+
+
+<section class="py-5 bg-white">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold display-6 text-dark">Contact For Any Query</h2>
+    </div>
+
+    <!-- Contact Info Boxes -->
+    <div class="row g-4 mb-5">
+
+      <div class="col-md-4">
+        <div class="p-4 bg-light rounded-3 text-center h-100 border shadow-sm hover-shadow">
+          <div class="text-success mb-3">
+            <i class="bi bi-geo-alt-fill fs-2"></i>
+          </div>
+          <h5 class="fw-bold text-secondary">Address</h5>
+          <p class="mb-0 text-muted">Gulberg III, Lahore</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 bg-light rounded-3 text-center h-100 border shadow-sm hover-shadow">
+          <div class="text-success mb-3">
+            <i class="bi bi-envelope-fill fs-2"></i>
+          </div>
+          <h5 class="fw-bold text-secondary">Email</h5>
+          <p class="mb-0 text-muted">evs&#64;gmail.com</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 bg-light rounded-3 text-center h-100 border shadow-sm hover-shadow">
+          <div class="text-success mb-3">
+            <i class="bi bi-telephone-fill fs-2"></i>
+          </div>
+          <h5 class="fw-bold text-secondary">Phone</h5>
+          <p class="mb-0 text-muted">0300 1 387 387</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Map + Form -->
+    <div class="row g-5">
+
+      <!-- Map -->
+      <div class="col-lg-6">
+        <div class="rounded-3 overflow-hidden shadow-sm h-100">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.559313886566!2d74.3418579753063!3d31.508757047716613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919045a2789230b%3A0x6b3b552395669466!2sGulberg%20III%2C%20Lahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1701358000000!5m2!1sen!2s"
+            width="100%" 
+            height="100%" 
+            style="border:0; min-height:400px;"
+            allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="col-lg-6" id="contact-form">
+        <p class="text-secondary mb-4">
+          Feel free to reach out for any questions or assistance. Our team will get back to you as soon as possible.
+        </p>
+
+        <form (ngSubmit)="submitForm()">
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <input 
+                type="text" 
+                class="form-control p-3 bg-light border-0" 
+                placeholder="Your Name"
+                [(ngModel)]="contactForm.name" 
+                name="name">
+            </div>
+
+            <div class="col-md-6">
+              <input 
+                type="email" 
+                class="form-control p-3 bg-light border-0" 
+                placeholder="Your Email"
+                [(ngModel)]="contactForm.email" 
+                name="email">
+            </div>
+
+            <div class="col-12">
+              <input 
+                type="text" 
+                class="form-control p-3 bg-light border-0" 
+                placeholder="Subject"
+                [(ngModel)]="contactForm.subject" 
+                name="subject">
+            </div>
+
+            <div class="col-12">
+              <textarea 
+                class="form-control p-3 bg-light border-0" 
+                rows="5"
+                placeholder="Leave a message here"
+                [(ngModel)]="contactForm.message" 
+                name="message">
+              </textarea>
+            </div>
+
+            <div class="col-12">
+              <button 
+                type="submit" 
+                class="btn btn-success w-100 py-3 fw-bold shadow-sm"
+                style="background-color:#00a65a; border:none;">
+                Send Message
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hover-shadow:hover {
+    box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,0.1) !important;
+    transition: 0.3s ease;
+    transform: translateY(-3px);
+  }
+</style>

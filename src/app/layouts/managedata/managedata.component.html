@@ -1,0 +1,81 @@
+<app-pagehero 
+  title="Master Data Management" 
+  backgroundImage="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop"
+  paragraph="Control all master data: Locations, Categories, Types, and Tags."
+  primaryBtnText="Back to Dashboard"
+  primaryBtnLink="/admin" 
+  [showSecondaryBtn]="false"> 
+</app-pagehero>
+
+<div class="container py-5">
+  
+  <p class="text-center small text-muted mb-2">
+    <i class="bi bi-info-circle"></i> Create items in order: Country &rarr; Province &rarr; City &rarr; Area
+  </p>
+
+  <ul class="nav nav-pills mb-4 gap-2 justify-content-center flex-wrap">
+    <li class="nav-item"><button class="nav-link" [class.active]="activeTab() === 'Country'" (click)="setTab('Country')">Countries</button></li>
+    <li class="nav-item"><button class="nav-link" [class.active]="activeTab() === 'Province'" (click)="setTab('Province')">Provinces</button></li>
+    <li class="nav-item"><button class="nav-link" [class.active]="activeTab() === 'City'" (click)="setTab('City')">Cities</button></li>
+    <li class="nav-item"><button class="nav-link" [class.active]="activeTab() === 'Area'" (click)="setTab('Area')">Areas</button></li>
+    
+    <li class="nav-item border-start mx-2 d-none d-md-block"></li> 
+    <li class="nav-item"><button class="nav-link" [class.active]="activeTab() === 'Category'" (click)="setTab('Category')">Categories</button></li>
+    <li class="nav-item"><button class="nav-link" [class.active]="activeTab() === 'SubCategory'" (click)="setTab('SubCategory')">Sub-Cats</button></li>
+    <li class="nav-item"><button class="nav-link" [class.active]="activeTab() === 'Type'" (click)="setTab('Type')">Types</button></li>
+    <li class="nav-item"><button class="nav-link" [class.active]="activeTab() === 'Tag'" (click)="setTab('Tag')">Tags</button></li>
+  </ul>
+
+  <div class="d-flex justify-content-between align-items-center mb-3 bg-white p-3 rounded shadow-sm">
+    <h4 class="fw-bold mb-0 text-primary">{{ activeTab() }} List</h4>
+    <button class="btn btn-success" (click)="openAddModal()">
+      <i class="bi bi-plus-circle me-2"></i> Add {{ activeTab() }}
+    </button>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="bg-light">
+          <tr>
+            <th class="ps-4">ID</th>
+            <th>Name</th>
+            
+            @if(activeTab() === 'Province') { <th>Country</th> }
+            @if(activeTab() === 'City') { <th>Province</th> }
+            @if(activeTab() === 'Area') { <th>City</th> }
+            @if(activeTab() === 'SubCategory') { <th>Category</th> }
+            
+            <th class="text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of dataList(); track item.id) {
+            <tr>
+              <td class="ps-4 text-muted">#{{ item.id }}</td>
+              <td class="fw-bold text-dark">{{ item.name }}</td>
+              
+              @if(activeTab() === 'Province') { <td><span class="badge bg-secondary">{{ item.country?.name || 'N/A' }}</span></td> }
+              @if(activeTab() === 'City') { <td><span class="badge bg-secondary">{{ item.province?.name || 'N/A' }}</span></td> }
+              @if(activeTab() === 'Area') { <td><span class="badge bg-secondary">{{ item.city?.name || 'N/A' }}</span></td> }
+              @if(activeTab() === 'SubCategory') { <td><span class="badge bg-secondary">{{ item.advertisementCategory?.name || item.category?.name || 'N/A' }}</span></td> }
+
+              <td class="text-end pe-4">
+                <button class="btn btn-outline-danger btn-sm" (click)="deleteItem(item.id)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      
+      @if(dataList().length === 0 && !isLoading) {
+        <div class="text-center py-5 text-muted">
+          No records found. Click <strong>Add {{activeTab()}}</strong> to create one.
+        </div>
+      }
+    </div>
+  </div>
+
+</div>

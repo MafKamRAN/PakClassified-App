@@ -1,0 +1,46 @@
+<div class="position-relative w-100" style="height: 600px; overflow: hidden; background-color: #000;">
+  
+  <img [src]="backgroundImage" 
+       class="d-block w-100 h-100" 
+       alt="Hero Background" 
+       style="object-fit: cover; filter: brightness(0.65);">
+
+  <div class="position-absolute top-50 translate-middle-y text-white px-4" 
+       style="left: 10%; max-width: 700px; z-index: 10;">
+    
+    <h1 class="fw-bold display-3 mb-4" 
+        style="text-shadow: 3px 3px 12px rgba(0,0,0,0.5); letter-spacing: -1.5px;">
+      {{ title }}
+    </h1>
+    
+    <p class="fs-4 mb-4 lh-base" 
+       style="text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">
+      {{ paragraph }}
+    </p>
+
+    <div class="mt-4 d-flex gap-3 flex-wrap">
+      
+      <a [routerLink]="primaryBtnLink" [fragment]="primaryBtnFragment">
+        <button class="btn btn-primary btn-lg px-5 py-3 fw-semibold shadow-lg rounded-pill" 
+                style="transition: all 0.3s ease; transform: scale(1);"
+                onmouseover="this.style.transform='scale(1.05) translateY(-3px)'; this.style.boxShadow='0 12px 30px rgba(13, 110, 253, 0.5)'"
+                onmouseout="this.style.transform='scale(1)'; this.style.boxShadow=''">
+          {{ primaryBtnText }}
+        </button>
+      </a>
+
+      @if (showSecondaryBtn) {
+        <a [routerLink]="secondaryBtnLink || null" (click)="onSecondaryClick()" style="cursor: pointer;">
+            <button class="btn btn-outline-light btn-lg px-5 py-3 fw-semibold shadow-lg rounded-pill" 
+                    style="border-width: 2px; transition: all 0.3s ease; transform: scale(1);"
+                    onmouseover="this.style.transform='scale(1.05) translateY(-3px)'; this.style.backgroundColor='white'; this.style.color='#0d6efd'"
+                    onmouseout="this.style.transform='scale(1)'; this.style.backgroundColor=''; this.style.color=''">
+            {{ secondaryBtnText }}
+            </button>
+        </a>
+      }
+
+    </div>
+  </div>
+
+</div>

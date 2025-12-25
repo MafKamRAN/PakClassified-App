@@ -1,0 +1,200 @@
+<app-pagehero 
+  title="User Dashboard" 
+  backgroundImage="/20250924_OHR.BearLodge_EN-US9061134971_UHD_bing.jpg"
+  paragraph="Manage your listings, track your activity, and stay in control."
+  primaryBtnText="Browse Listings"
+  primaryBtnLink="/listing" 
+  secondaryBtnText="Post New Ad"
+  (secondaryAction)="openPostAd()"> 
+</app-pagehero>
+
+<section class="py-5 bg-light">
+  <div class="container">
+
+    @if (!userProfile) {
+      <div class="text-center py-5">
+        <div class="spinner-border text-success mb-3" role="status"></div>
+        <h4>Loading your profile...</h4>
+      </div>
+    } @else {
+
+      <div class="row g-4">
+
+        <div class="col-lg-3">
+          <div class="card user-profile-card border-0 sticky-top" style="top: 20px;">
+            <div class="card-body text-center p-4">
+
+              <div class="profile-img-wrapper mx-auto mb-3">
+                <img [src]="imagePreviewUrl || getImageUrl(userProfile.imageUrl)" 
+                     class="rounded-circle shadow-sm border"
+                     style="width: 120px; height: 120px; object-fit: cover;"
+                     alt="Profile" />
+              </div>
+
+              @if (isEditingProfile) {
+                <input type="file" (change)="onFileSelected($event)" accept="image/*" class="form-control form-control-sm mb-3" />
+              }
+
+              @if (!isEditingProfile) {
+                <h5 class="fw-bold mb-1">{{ userProfile.name }}</h5>
+                <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill mb-3">
+                  {{ userRole }}
+                </span>
+              } @else {
+                <input type="text" class="form-control text-center fw-bold my-2" [(ngModel)]="userProfile.name" />
+              }
+
+              <hr class="my-3 opacity-25">
+
+              <div class="text-start small profile-info">
+                <div class="mb-2">
+                  <span class="text-muted d-block extra-small text-uppercase fw-bold">Email</span>
+                  <p class="mb-0 text-dark fw-bold text-break">{{ userProfile.email }}</p>
+                </div>
+                <div class="mb-2">
+                  <span class="text-muted d-block extra-small text-uppercase fw-bold">Contact</span>
+                  @if (!isEditingProfile) {
+                    <p class="mb-0 text-dark fw-bold">{{ userProfile.contactNumber }}</p>
+                  } @else {
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="userProfile.contactNumber" />
+                  }
+                </div>
+                <div class="mb-2">
+                  <span class="text-muted d-block extra-small text-uppercase fw-bold">DOB</span>
+                  @if (!isEditingProfile) {
+                    <p class="mb-0 text-dark fw-bold">{{ userProfile.dateOfBirth | date:'mediumDate' }}</p>
+                  } @else {
+                    <input type="date" class="form-control form-control-sm"
+                           [ngModel]="formatDateForInput(userProfile.dateOfBirth)"
+                           (ngModelChange)="userProfile.dateOfBirth = $event" />
+                  }
+                </div>
+              </div>
+
+              <div class="d-grid gap-2 mt-4">
+                @if (!isEditingProfile) {
+                  <button class="btn btn-success" (click)="toggleEditProfile()">Edit Profile</button>
+                  <button class="btn btn-outline-danger" (click)="logout()">Logout</button>
+                } @else {
+                  <button class="btn btn-primary" (click)="saveProfile()">Save Changes</button>
+                  <button class="btn btn-outline-secondary" (click)="toggleEditProfile()">Cancel</button>
+                }
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+
+          <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+            <h3 class="text-success fw-bold mb-0">Your Listings</h3>
+            <span class="badge bg-white text-dark border shadow-sm">{{ myAds().length }} Ads Found</span>
+          </div>
+
+          <div class="row g-4">
+            @for (ad of myAds(); track ad.id) {
+              <div class="col-lg-4 col-md-6">
+                <div class="card dashboard-ad-card h-100 border-0 shadow-sm overflow-hidden" 
+                     [class.expired-card]="isExpired(ad.endsOn)">
+
+                  <div class="dashboard-img-wrapper position-relative" style="height: 200px; background: #f8f9fa;">
+                    
+                    @if (ad.images && ad.images.length > 1) {
+                      <div id="dash-carousel-{{ad.id}}" class="carousel slide h-100" data-bs-interval="false">
+                        <div class="carousel-inner h-100">
+                          @for (img of ad.images; track $index; let isFirst = $first) {
+                            <div class="carousel-item h-100" [class.active]="isFirst">
+                              <img [src]="getImageUrl(img.imageURL)" class="w-100 h-100 object-fit-cover">
+                            </div>
+                          }
+                        </div>
+                        <button class="carousel-control-prev" type="button" [attr.data-bs-target]="'#dash-carousel-' + ad.id" data-bs-slide="prev">
+                          <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" style="background-size: 50%;"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" [attr.data-bs-target]="'#dash-carousel-' + ad.id" data-bs-slide="next">
+                          <span class="carousel-control-next-icon bg-dark rounded-circle p-2" style="background-size: 50%;"></span>
+                        </button>
+                      </div>
+                    } @else {
+                      <img [src]="getImageUrl(ad.images?.[0]?.imageURL)" class="w-100 h-100 object-fit-cover">
+                    }
+
+                    <span class="badge position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill shadow-sm text-uppercase fw-bold"
+                          [ngClass]="isExpired(ad.endsOn) ? 'bg-secondary' : 'bg-success'">
+                      {{ isExpired(ad.endsOn) ? 'EXPIRED' : (ad.type?.name || 'Active') }}
+                    </span>
+
+                    <div class="position-absolute bottom-0 end-0 m-3 badge bg-dark shadow">
+                      PKR {{ ad.price | number }}
+                    </div>
+                  </div>
+
+                  <div class="card-body d-flex flex-column p-3">
+                    
+                    <h5 class="fw-bold text-dark mb-1 text-truncate">{{ ad.name }}</h5>
+                    <p class="text-muted extra-small mb-2">Posted: {{ ad.startsOn | date:'mediumDate' }}</p>
+
+                    <div class="d-flex justify-content-between align-items-center bg-light rounded p-2 mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-eye-fill text-primary me-2"></i>
+                            <span class="fw-bold small">{{ ad.hits }} Views</span>
+                        </div>
+                        <div class="text-end">
+                            <small class="d-block text-muted extra-small fw-bold">
+                                {{ isExpired(ad.endsOn) ? 'STATUS' : 'ENDS IN' }}
+                            </small>
+                            <span class="fw-bold small" [class.text-danger]="!isExpired(ad.endsOn)" [class.text-muted]="isExpired(ad.endsOn)">
+                                {{ isExpired(ad.endsOn) ? 'Ended' : getDaysLeft(ad.endsOn) + ' Days' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto d-flex gap-2">
+                      <button class="btn btn-outline-danger btn-sm w-50" (click)="deleteAd(ad.id)">
+                        <i class="bi bi-trash me-1"></i> Delete
+                      </button>
+
+                      @if (isExpired(ad.endsOn)) {
+                        <button class="btn btn-success btn-sm w-50" (click)="renewAd(ad)">
+                           <i class="bi bi-arrow-repeat me-1"></i> Renew
+                        </button>
+                      } @else {
+                        <button class="btn btn-outline-primary btn-sm w-50" (click)="openEditAd(ad)">
+                           <i class="bi bi-pencil me-1"></i> Edit
+                        </button>
+                      }
+                    </div>
+                    
+                    <div class="text-center mt-2 border-top pt-2">
+                        <a [routerLink]="['/ad-details', ad.id]" class="text-decoration-none small fw-bold text-muted hover-link">
+                            View Public Page <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            }
+          </div>
+
+          @if (myAds().length === 0) {
+            <div class="text-center py-5 bg-white rounded-3 shadow-sm mt-4">
+              <div class="display-1 text-muted mb-3 opacity-25"><i class="bi bi-inbox"></i></div>
+              <h4 class="text-dark fw-bold">No active listings found.</h4>
+              <p class="text-muted">Post your first advertisement to see it here!</p>
+              <button class="btn btn-success mt-2 rounded-pill px-4" (click)="openPostAd()">Post New Ad</button>
+            </div>
+          }
+
+        </div>
+      </div>
+    }
+
+  </div>
+</section>
+
+@if (isPostAdVisible) {
+  <app-post-ad [dataToEdit]="selectedAdForEdit" (close)="closePostAd()"></app-post-ad>
+}

@@ -1,0 +1,29 @@
+/* Animation Container */
+.expanded-actions {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  white-space: nowrap;
+}
+
+.expanded-actions.show-menu {
+  max-width: 350px; /* Reduced max-width since buttons are smaller */
+  opacity: 1;
+  margin-right: 5px;
+}
+
+/* Hover Effect for User Area */
+.user-trigger {
+  transition: opacity 0.3s;
+}
+.user-trigger:hover {
+  opacity: 0.8;
+}
+
+/* Active Link Styling */
+.active-link {
+  background-color: #e7f1ff;
+  color: #0d6efd !important;
+  font-weight: bold;
+}

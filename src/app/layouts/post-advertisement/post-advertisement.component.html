@@ -1,0 +1,136 @@
+<div class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+      <h4 class="text-success fw-bold mb-0">
+        {{ dataToEdit ? 'Update Advertisement' : 'Post Advertisement' }}
+      </h4>
+      <button class="btn-close" (click)="closeModal()"></button>
+    </div>
+
+    <div class="modal-body">
+      <form (ngSubmit)="onSubmit()">
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-8">
+            <label class="form-label text-muted small fw-bold">Ad Title</label>
+            <input type="text" class="form-control" [(ngModel)]="adData.name" name="name" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label text-muted small fw-bold">Price (PKR)</label>
+            <input type="number" class="form-control" [(ngModel)]="adData.price" name="price" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-muted small fw-bold">Description</label>
+          <textarea class="form-control" rows="3" [(ngModel)]="adData.description" name="description"></textarea>
+        </div>
+
+        <div class="mb-3 position-relative">
+          <label class="form-label text-muted small fw-bold">Key Features</label>
+          <div class="tag-input-container d-flex flex-wrap align-items-center gap-2 p-2 rounded bg-light border">
+            @for (feature of selectedTagsDisplay; track feature.id; let i = $index) {
+              <div class="tag-chip bg-success text-white rounded-pill px-3 py-1 small d-flex align-items-center gap-2">
+                {{ feature.name }}
+                <span class="remove-btn" (click)="removeTag(i)" style="cursor: pointer;">&times;</span>
+              </div>
+            }
+            <input type="text" class="border-0 bg-transparent flex-grow-1" style="outline: none; min-width: 150px;"
+                   placeholder="Type to search..." 
+                   [(ngModel)]="searchQuery" (input)="filterTags()"
+                   (blur)="hideSuggestions()" name="featureSearch" autocomplete="off">
+          </div>
+          @if (showSuggestions && searchQuery.trim() !== '') {
+            <div class="suggestions-list position-absolute w-100 bg-white shadow-lg rounded border mt-1" style="z-index: 1000;">
+              @for (tag of filteredTags; track tag.id) {
+                <div class="suggestion-item p-2 border-bottom text-secondary" (mousedown)="addTag(tag)" style="cursor: pointer;">
+                  {{ tag.name }}
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <label class="form-label text-muted small fw-bold">Category</label>
+            <select class="form-select mb-2" [(ngModel)]="adData.categoryId" (change)="onCategoryChange()" name="category">
+              <option value="" disabled>Select Category</option>
+              @for (c of categories; track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+            </select>
+            @if (adData.categoryId) {
+              <select class="form-select bg-light" [(ngModel)]="adData.subCategoryId" name="subCategory">
+                <option value="" disabled>Select Sub-Category</option>
+                @for (sc of subCategories; track sc.id) { <option [value]="sc.id">{{ sc.name }}</option> }
+              </select>
+            }
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label text-muted small fw-bold">Location</label>
+            <select class="form-select mb-2" [(ngModel)]="adData.cityId" (change)="onCityChange()" name="city">
+              <option value="" disabled>Select City</option>
+              @for (city of cities; track city.id) { <option [value]="city.id">{{ city.name }}</option> }
+            </select>
+            @if (adData.cityId) {
+              <select class="form-select bg-light" [(ngModel)]="adData.cityAreaId" name="cityArea">
+                <option value="" disabled>Select Area</option>
+                @for (area of cityAreas; track area.id) { <option [value]="area.id">{{ area.name }}</option> }
+              </select>
+            }
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label text-muted small fw-bold">Ad Type</label>
+            <select class="form-select" [(ngModel)]="adData.typeId" name="type">
+              <option value="" disabled>Select Type</option>
+              @for (t of types; track t.id) { <option [value]="t.id">{{ t.name }}</option> }
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label text-muted small fw-bold">Images</label>
+
+          @if (existingImages.length > 0) {
+            <div class="mb-2 p-2 bg-light border rounded">
+              <small class="text-muted d-block mb-2">Current Images:</small>
+              <div class="d-flex gap-2 flex-wrap">
+                @for (img of existingImages; track img.id; let i = $index) {
+                  <div class="position-relative" style="width: 80px; height: 80px;">
+                    <img [src]="getImageUrl(img.imageURL || img.url)" class="w-100 h-100 rounded object-fit-cover border">
+                    <button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0 p-0" 
+                            style="width: 20px; height: 20px; font-size: 12px; line-height: 1;"
+                            (click)="removeExistingImage(i)">&times;</button>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <input type="file" class="form-control shadow-sm" (change)="onFileSelected($event)" multiple accept="image/*">
+          
+          @if (selectedFiles.length > 0) {
+            <div class="mt-2">
+              <small class="text-success fw-bold">New files to upload:</small>
+              <ul class="list-unstyled ps-2 bg-light py-1">
+                @for (file of selectedFiles; track file.name; let i = $index) {
+                  <li class="small text-secondary d-flex justify-content-between align-items-center pe-2">
+                    <span>{{ file.name }}</span>
+                    <span class="text-danger fw-bold cursor-pointer" (click)="removeNewImage(i)">&times;</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 fw-bold py-3 shadow-lg" [disabled]="!adData.name || !adData.price">
+          {{ dataToEdit ? 'Update Advertisement' : 'Post Advertisement' }}
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>

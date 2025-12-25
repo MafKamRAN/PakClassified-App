@@ -1,0 +1,30 @@
+/* Background Gradient for the whole page */
+.auth-container {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 20px;
+}
+
+/* The Card Styling */
+.auth-card {
+  width: 100%;
+  max-width: 450px; /* Keeps it nice and compact */
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+/* Input Focus Effects */
+.form-control:focus {
+  background-color: #fff;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+}
+
+/* Button Hover */
+.btn-primary {
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+}

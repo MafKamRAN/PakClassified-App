@@ -1,0 +1,12 @@
+<app-hero></app-hero>
+
+<div id="main-search">
+  <app-search (searchEvent)="handleSearch($event)"></app-search>
+</div>
+
+<app-category-grid></app-category-grid>
+
+<app-latest-posting
+    [sectionTitle]="'Latest Postings'" 
+    [listings]="currentListings">
+</app-latest-posting>

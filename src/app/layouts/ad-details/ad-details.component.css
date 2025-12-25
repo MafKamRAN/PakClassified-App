@@ -1,0 +1,15 @@
+/* Justification for the big description text */
+.text-justify {
+  text-align: justify;
+}
+
+/* Green Summary Card Styling */
+.summary-card {
+  background-color: #f0fdf4; /* Light Green */
+  border-color: #dcfce7 !important; /* Green Border */
+}
+
+/* Optional: Make the chevron icons slightly bolder */
+.bi-chevron-right {
+  stroke-width: 2px;
+}

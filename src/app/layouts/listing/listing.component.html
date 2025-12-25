@@ -1,0 +1,213 @@
+<app-pagehero 
+  title="Browse Listings" 
+  paragraph="Explore the best deals across Vehicles, Electronics, and Property."
+  backgroundImage="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1920&q=80"
+  [showSecondaryBtn]="false"
+  primaryBtnText="Start Searching"
+  primaryBtnLink="/listing"
+  primaryBtnFragment="search-anchor"> 
+</app-pagehero>
+
+<section class="py-5 section-bg">
+  <div class="container">
+    <div class="row">
+      
+      <!-- FILTER SIDEBAR -->
+      <div class="col-lg-3 mb-5">
+        <a id="search-anchor" style="display:block; visibility:hidden; position:relative; top:-100px;"></a>
+        
+        <div class="p-4 bg-white rounded-4 shadow-sm border sticky-top" style="top:20px; z-index:10;">
+          <h5 class="fw-bold mb-4 text-dark">
+            <i class="bi bi-sliders me-2"></i>Filter Results
+          </h5>
+          
+          <div class="mb-4">
+            <label class="form-label small fw-bold text-uppercase text-muted ls-1">Search Keyword</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0 text-muted">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="text"
+                     class="form-control bg-light border-start-0 ps-0"
+                     placeholder="e.g. Civic, iPhone..."
+                     [(ngModel)]="searchKeyword"
+                     (keyup)="applyFilters()">
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label small fw-bold text-uppercase text-muted ls-1">Category</label>
+            <select class="form-select bg-light border-0"
+                    [(ngModel)]="selectedCategory"
+                    (change)="applyFilters()">
+              <option value="All">All Categories</option>
+              @for (cat of categories; track cat.id) {
+                <option [value]="cat.name">{{ cat.name }}</option>
+              }
+            </select>
+          </div>
+
+          <button class="btn btn-dark w-100 fw-bold rounded-pill py-2"
+                  (click)="applyFilters()">
+            Update Results
+          </button>
+        </div>
+      </div>
+
+      <!-- LISTINGS -->
+      <div class="col-lg-9">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+          <h3 class="fw-bold text-dark mb-0" style="font-size:1.75rem;">
+            {{ selectedCategory === 'All' ? 'All Listings' : selectedCategory }}
+          </h3>
+          <span class="badge bg-white text-dark border shadow-sm px-3 py-2 rounded-pill">
+            {{ filteredItems.length }} Results Found
+          </span>
+        </div>
+
+        @for (item of filteredItems; track item.id) {
+          <div class="card mb-4 border-0 rounded-4 overflow-hidden shadow-card hover-lift">
+            <div class="row g-0">
+
+              <!-- IMAGE / CAROUSEL -->
+              <div class="col-md-4 position-relative">
+
+                @if (item.images && item.images.length > 1) {
+
+                  <div id="listing-carousel-{{ item.id }}"
+                       class="carousel slide h-100"
+                       data-bs-interval="false">
+
+                    <div class="carousel-inner h-100">
+                      @for (img of item.images; track $index; let isFirst = $first) {
+                        <div class="carousel-item h-100" [class.active]="isFirst">
+                          <img [src]="img.imageURL"
+                               class="img-fluid h-100 w-100 object-fit-cover"
+                               style="min-height:220px;"
+                               [alt]="item.name">
+                        </div>
+                      }
+                    </div>
+
+                    <button class="carousel-control-prev"
+                            type="button"
+                            [attr.data-bs-target]="'#listing-carousel-' + item.id"
+                            data-bs-slide="prev">
+                      <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"></span>
+                    </button>
+
+                    <button class="carousel-control-next"
+                            type="button"
+                            [attr.data-bs-target]="'#listing-carousel-' + item.id"
+                            data-bs-slide="next">
+                      <span class="carousel-control-next-icon bg-dark rounded-circle p-2"></span>
+                    </button>
+
+                  </div>
+
+                } @else {
+
+                  <img [src]="item.images?.[0]?.imageURL || 'assets/placeholder.jpg'"
+                       class="img-fluid h-100 w-100 object-fit-cover"
+                       style="min-height:220px;"
+                       [alt]="item.name">
+                }
+
+                <!-- TYPE BADGE -->
+                <span class="position-absolute top-0 start-0 m-3 badge px-3 py-2 rounded-pill shadow-sm glass-badge text-uppercase"
+                      [ngClass]="{
+                        'bg-danger text-white': item.type?.name === 'Latest',
+                        'bg-success text-white': item.type?.name !== 'Latest'
+                      }">
+                  {{ item.type?.name || 'Ad' }}
+                </span>
+              </div>
+
+              <!-- CONTENT -->
+              <div class="col-md-8">
+                <div class="card-body p-4 d-flex flex-column h-100">
+
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                      <h4 class="fw-bold text-dark mb-1 text-truncate">
+                        {{ item.name }}
+                      </h4>
+                      <div class="d-flex align-items-center">
+                        <i class="bi bi-geo-alt-fill text-muted small me-1"></i>
+                        <small class="text-muted">{{ item.categoryName }}</small>
+                      </div>
+                    </div>
+                    <span class="price-tag shadow-sm">
+                      PKR {{ item.price | number }}
+                    </span>
+                  </div>
+
+                  <div class="d-flex align-items-center my-3 p-2 rounded-3 bg-light bg-opacity-50">
+                    <div class="avatar-circle me-2 border d-flex align-items-center justify-content-center overflow-hidden bg-white">
+                      @if (item.postedByUserImage) {
+                        <img [src]="item.postedByUserImage"
+                             class="w-100 h-100 object-fit-cover"
+                             alt="User">
+                      } @else {
+                        <i class="bi bi-person-fill text-muted"></i>
+                      }
+                    </div>
+                    <div>
+                      <span class="d-block extra-small text-muted text-uppercase fw-bold">
+                        Posted By
+                      </span>
+                      <span class="small fw-bold text-dark">
+                        {{ item.postedByName || 'Unknown' }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p class="card-text text-secondary mb-3 line-clamp-2 small">
+                    {{ item.description }}
+                  </p>
+
+                  <div class="d-flex justify-content-between align-items-center mt-auto border-top pt-3">
+                    <div class="d-flex align-items-center text-danger">
+                      <i class="bi bi-hourglass-split me-2"></i>
+                      <span class="fw-bold small">
+                        {{ getRemainingTime(item.endsOn) }}
+                      </span>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                      <small class="text-muted me-3 d-none d-sm-block">
+                        <i class="bi bi-eye me-1"></i> {{ item.hits }} Views
+                      </small>
+
+                      <!-- ONLY NAVIGATION POINT -->
+                      <a [routerLink]="['/ad-details', item.id]"
+                         class="btn btn-outline-dark rounded-pill px-4 btn-sm fw-bold">
+                        View Details
+                      </a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        }
+
+        @if (filteredItems.length === 0) {
+          <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+            <i class="bi bi-search display-1 text-muted opacity-25 mb-3"></i>
+            <h4 class="text-dark fw-bold">No results found for "{{ searchKeyword }}"</h4>
+            <p class="text-muted">Try changing your filters or checking spelling.</p>
+            <button class="btn btn-link text-success fw-bold"
+                    (click)="selectedCategory='All'; searchKeyword=''; applyFilters()">
+              Clear all filters
+            </button>
+          </div>
+        }
+
+      </div>
+    </div>
+  </div>
+</section>

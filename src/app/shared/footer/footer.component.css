@@ -1,0 +1,13 @@
+.hover-link {
+  transition: color 0.3s ease;
+}
+
+.hover-link:hover {
+  color: #fff !important; 
+}
+
+form input::placeholder,
+.form-control::placeholder {
+  color: black !important;
+  opacity: 1 !important;
+}

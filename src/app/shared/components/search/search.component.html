@@ -1,0 +1,38 @@
+<div class="container mt-3 p-4 bg-light border rounded shadow-sm">
+
+  <div class="row g-3">
+    
+    <div class="col-md-4">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" class="form-control" placeholder="Search keyword..." [(ngModel)]="keyword">
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <select class="form-select" [(ngModel)]="selectedCategory">
+        <option value="">Select Category</option>
+        @for (c of categories; track c.name) {
+          <option [value]="c.name">{{ c.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <select class="form-select" [(ngModel)]="selectedCity">
+        <option value="">Select City</option>
+        @for (city of cities; track city) {
+          <option [value]="city">{{ city }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-12 text-center mt-3">
+      <button class="btn btn-primary px-5 py-2 fw-bold shadow-sm" (click)="search()">
+        Search Now
+      </button>
+    </div>
+    
+  </div>
+
+</div>

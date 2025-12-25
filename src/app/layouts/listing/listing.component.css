@@ -1,0 +1,56 @@
+/* Page Background */
+.section-bg {
+    background-color: #f8f9fa;
+}
+
+/* Card Styling */
+.shadow-card {
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Images */
+.object-fit-cover {
+    object-fit: cover;
+}
+
+/* Typography */
+.ls-1 { letter-spacing: 1px; }
+.extra-small { font-size: 0.7rem; }
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Price Tag */
+.price-tag {
+    background: #198754;
+    color: white;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+/* User Avatar */
+.avatar-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    min-width: 38px; /* Prevent squishing */
+}
+
+/* Glass Badge */
+.glass-badge {
+    backdrop-filter: blur(4px);
+    opacity: 0.95;
+}

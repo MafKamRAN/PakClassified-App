@@ -1,0 +1,167 @@
+<section class="py-5 section-bg">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-end mb-5">
+      <div>
+        <h6 class="text-danger fw-bold text-uppercase ls-2 mb-2">Don't Miss Out</h6>
+        <h2 class="fw-bolder display-6 text-dark">{{ sectionTitle }}</h2>
+      </div>
+      <a routerLink="/listing" class="btn btn-outline-dark rounded-pill px-4 d-none d-md-block">
+        View All
+      </a>
+    </div>
+
+    <div class="row g-4">
+
+      @for (item of listings; track item.id) {
+        <div class="col-lg-4 col-md-6">
+
+          <div class="card h-100 border-0 shadow-card hover-lift overflow-hidden">
+
+            <!-- IMAGE / CAROUSEL -->
+            <div class="card-img-wrapper position-relative">
+
+              @if (item.images && item.images.length > 1) {
+
+                <div id="carousel-{{item.id}}"
+                     class="carousel slide h-100"
+                     data-bs-interval="false">
+
+                  <div class="carousel-inner h-100">
+                    @for (img of item.images; track $index; let isFirst = $first) {
+                      <div class="carousel-item h-100" [class.active]="isFirst">
+                        <img [src]="img.imageURL || 'assets/placeholder.jpg'"
+                             class="listing-img d-block w-100 h-100"
+                             alt="Listing Image">
+                      </div>
+                    }
+                  </div>
+
+                  <button class="carousel-control-prev"
+                          type="button"
+                          [attr.data-bs-target]="'#carousel-' + item.id"
+                          data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"></span>
+                  </button>
+
+                  <button class="carousel-control-next"
+                          type="button"
+                          [attr.data-bs-target]="'#carousel-' + item.id"
+                          data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-2"></span>
+                  </button>
+
+                </div>
+
+              } @else {
+
+                <img [src]="item.images?.[0]?.imageURL || 'assets/placeholder.jpg'"
+                     class="card-img-top listing-img"
+                     [alt]="item.name">
+              }
+
+              <!-- BADGES -->
+              <div class="position-absolute top-0 start-0 w-100 p-3 d-flex justify-content-between">
+                <span class="badge rounded-pill px-3 py-2 shadow-sm text-uppercase fw-bold glass-badge"
+                      [ngClass]="{
+                        'bg-danger text-white': item.type?.name === 'Latest',
+                        'bg-success text-white': item.type?.name !== 'Latest'
+                      }">
+                  {{ item.type?.name || 'Ad' }}
+                </span>
+
+                <span class="badge bg-white text-dark rounded-pill px-3 py-2 shadow-sm fw-bold">
+                  <i class="bi bi-eye-fill me-1 text-muted"></i> {{ item.hits }}
+                </span>
+              </div>
+
+              <!-- PRICE -->
+              <div class="position-absolute bottom-0 end-0 m-3">
+                <div class="price-tag shadow">
+                  PKR {{ item.price | number }}
+                </div>
+              </div>
+
+            </div>
+
+            <!-- CARD BODY -->
+            <div class="card-body p-4 d-flex flex-column">
+
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar-circle me-2 d-flex align-items-center justify-content-center overflow-hidden border">
+                  @if (item.postedByUserImage) {
+                    <img [src]="item.postedByUserImage"
+                         class="w-100 h-100"
+                         style="object-fit: cover;">
+                  } @else {
+                    <div class="bg-light text-primary w-100 h-100 d-flex align-items-center justify-content-center">
+                      <i class="bi bi-person-fill"></i>
+                    </div>
+                  }
+                </div>
+
+                <div>
+                  <p class="mb-0 text-dark fw-bold small">
+                    {{ item.postedByName || 'Unknown Seller' }}
+                  </p>
+                  <p class="mb-0 text-muted extra-small">
+                    {{ item.categoryName }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- TITLE (NO stretched-link) -->
+              <h5 class="card-title fw-bold text-dark mb-2 text-truncate" [title]="item.name">
+                <a [routerLink]="['/ad-details', item.id]"
+                   class="text-decoration-none text-dark">
+                  {{ item.name }}
+                </a>
+              </h5>
+
+              <p class="card-text text-muted small line-clamp-2 mb-4">
+                {{ item.description }}
+              </p>
+
+              <div class="mt-auto pt-3 border-top">
+                <div class="d-flex justify-content-between align-items-center">
+
+                  <div class="d-flex align-items-center text-danger">
+                    <i class="bi bi-stopwatch-fill fs-5 me-2"></i>
+                    <div>
+                      <span class="d-block extra-small text-uppercase fw-bold text-muted">
+                        Ending In
+                      </span>
+                      <span class="fw-bold small">
+                        {{ getRemainingTime(item.endsOn) }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- DETAILS BUTTON (ONLY MAIN CTA) -->
+                  <a [routerLink]="['/ad-details', item.id]"
+                     class="btn btn-sm btn-primary rounded-pill px-4"
+                     style="z-index: 2; position: relative;">
+                    Details
+                  </a>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      }
+
+      @if (listings.length === 0) {
+        <div class="col-12 text-center py-5">
+          <div class="bg-white p-5 rounded-3 shadow-sm">
+            <i class="bi bi-search fs-1 text-muted mb-3 d-block"></i>
+            <h3 class="text-muted">No latest listings found.</h3>
+          </div>
+        </div>
+      }
+
+    </div>
+  </div>
+</section>
